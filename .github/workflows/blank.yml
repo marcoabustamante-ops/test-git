@@ -1,0 +1,28 @@
+name: Check Compilation
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  build-only:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout del código
+      uses: actions/checkout@v4
+
+    - name: Instalar compilador y CMake
+      run: |
+        sudo apt update
+        sudo apt install -y build-essential cmake
+
+    - name: Configurar CMake
+      # Esto genera los archivos de construcción
+      run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+    - name: Compilar
+      # Si el compilador encuentra un error (sintaxis, falta un .h, etc), este paso falla
+      run: cmake --build build
